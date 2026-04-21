@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jim-huang-dev.github.io/fandian-map/sitemap.xml

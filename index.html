@@ -5,9 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>放電地圖 - 親子景點推薦・比價買票 | 即將推出</title>
 <meta name="description" content="台灣第一個 AI 親子景點推薦 App。根據天氣、位置、小孩年齡即時推薦，KKday・Klook 比價幫你買最便宜的票。">
+<meta name="keywords" content="親子景點, 親子景點推薦, 台灣親子景點, KKday, Klook, 親子比價, 親子出遊, 週末景點">
 <meta property="og:title" content="放電地圖 - 親子景點推薦・比價買票">
 <meta property="og:description" content="週六早上打開 App，3 秒知道今天帶小孩去哪。即將推出。">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://jim-huang-dev.github.io/fandian-map/">
+<meta property="og:site_name" content="放電地圖">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="放電地圖 - 親子景點推薦・比價買票">
+<meta name="twitter:description" content="週六早上打開 App，3 秒知道今天帶小孩去哪。即將推出。">
+<link rel="canonical" href="https://jim-huang-dev.github.io/fandian-map/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -433,7 +442,10 @@
     <span class="icon">⚡</span>
     放電地圖
   </a>
-  <a class="nav-cta" href="#waitlist">搶先體驗</a>
+  <div style="display:flex; align-items:center; gap:20px;">
+    <a href="attractions/" style="font-size:14px; color:#64748B; font-weight:500; text-decoration:none;">景點介紹</a>
+    <a class="nav-cta" href="#waitlist">搶先體驗</a>
+  </div>
 </nav>
 
 <!-- Hero -->
@@ -522,6 +534,45 @@
   </div>
 </section>
 
+<!-- 精選景點 -->
+<section class="features" id="attractions">
+  <h2 class="features-title fade-in">精選親子景點介紹</h2>
+  <p class="features-sub fade-in">每個景點都幫你整理好適合年齡、交通方式、平台票價比較。</p>
+
+  <div class="features-grid">
+    <a href="attractions/leofoo.html" class="feature-card fade-in" style="display:block; color:inherit; text-decoration:none;">
+      <div class="feature-icon blue">🦁</div>
+      <h3>六福村主題遊樂園</h3>
+      <p>新竹關西・3 歲以上。一票同時玩樂園與野生動物園。</p>
+    </a>
+    <a href="attractions/ntsec.html" class="feature-card fade-in" style="display:block; color:inherit; text-decoration:none;">
+      <div class="feature-icon orange">🔬</div>
+      <h3>國立臺灣科學教育館</h3>
+      <p>台北士林・2 歲以上、全室內。下雨天救星。</p>
+    </a>
+    <a href="attractions/lihpao.html" class="feature-card fade-in" style="display:block; color:inherit; text-decoration:none;">
+      <div class="feature-icon green">🎢</div>
+      <h3>麗寶樂園度假區</h3>
+      <p>台中后里・陸上+水上+摩天輪三合一。</p>
+    </a>
+    <a href="attractions/farglory.html" class="feature-card fade-in" style="display:block; color:inherit; text-decoration:none;">
+      <div class="feature-icon blue">🐬</div>
+      <h3>遠雄海洋公園</h3>
+      <p>花蓮壽豐・海豚秀、企鵝館、海底隧道。</p>
+    </a>
+    <a href="attractions/nine-tribes.html" class="feature-card fade-in" style="display:block; color:inherit; text-decoration:none;">
+      <div class="feature-icon orange">🏕️</div>
+      <h3>九族文化村</h3>
+      <p>南投魚池・含日月潭纜車。櫻花季熱門。</p>
+    </a>
+    <a href="attractions/" class="feature-card fade-in" style="display:block; color:inherit; text-decoration:none; background:var(--blue-50); border-color:var(--blue-light);">
+      <div class="feature-icon blue">🗺️</div>
+      <h3>查看所有景點 →</h3>
+      <p>完整景點列表，幫你找最適合的親子放電點。</p>
+    </a>
+  </div>
+</section>
+
 <!-- How it works -->
 <section class="how">
   <div class="how-inner">
@@ -596,8 +647,9 @@
 <!-- Footer -->
 <footer>
   <div class="footer-links">
-    <a href="mailto:hello@example.com">聯絡我們</a>
-    <a href="#">隱私權政策</a>
+    <a href="attractions/">景點介紹</a>
+    <a href="privacy.html">隱私權政策</a>
+    <a href="https://github.com/Jim-Huang-dev/fandian-map" target="_blank" rel="noopener">聯絡我們</a>
   </div>
   <p>© 2026 放電地圖. All rights reserved.</p>
 </footer>
