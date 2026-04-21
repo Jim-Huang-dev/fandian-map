@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>放電地圖 - 親子景點推薦・比價買票 | 即將推出</title>
+<meta name="description" content="台灣第一個 AI 親子景點推薦 App。根據天氣、位置、小孩年齡即時推薦，KKday・Klook 比價幫你買最便宜的票。">
+<meta property="og:title" content="放電地圖 - 親子景點推薦・比價買票">
+<meta property="og:description" content="週六早上打開 App，3 秒知道今天帶小孩去哪。即將推出。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #3B82F6;
+    --blue-dark: #2563EB;
+    --blue-light: #DBEAFE;
+    --blue-50: #EFF6FF;
+    --orange: #F97316;
+    --orange-light: #FFF7ED;
+    --green: #10B981;
+    --green-light: #D1FAE5;
+    --bg: #FAFBFC;
+    --white: #FFFFFF;
+    --warm: #FFF8F0;
+    --text-1: #1E293B;
+    --text-2: #64748B;
+    --text-3: #94A3B8;
+    --border: #E2E8F0;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 24px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', 'Plus Jakarta Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text-1);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── Nav ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(226,232,240,0.6);
+    padding: 0 24px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 18px; color: var(--text-1);
+    text-decoration: none;
+  }
+  .nav-brand .icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), #60A5FA);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+  }
+  .nav-cta {
+    padding: 8px 20px; border-radius: 100px;
+    background: var(--blue); color: white;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nav-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+  /* ─── Hero ─── */
+  .hero {
+    padding: 120px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--blue-50) 0%, var(--bg) 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 100px;
+    background: var(--orange-light);
+    color: var(--orange); font-size: 13px; font-weight: 600;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .hero-badge .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--orange);
+    animation: pulse 2s ease infinite;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 700; line-height: 1.2;
+    color: var(--text-1);
+    max-width: 680px; margin: 0 auto 20px;
+    animation: fadeInUp 0.6s ease 0.1s both;
+  }
+  .hero h1 .highlight {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 2.5vw, 20px);
+    color: var(--text-2); line-height: 1.6;
+    max-width: 520px; margin: 0 auto 40px;
+    animation: fadeInUp 0.6s ease 0.2s both;
+  }
+
+  .hero-visual {
+    max-width: 400px; margin: 0 auto;
+    animation: fadeInUp 0.8s ease 0.3s both;
+  }
+
+  /* Mock phone */
+  .phone-mock {
+    background: var(--white);
+    border-radius: 32px;
+    padding: 16px;
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(0,0,0,0.04);
+    max-width: 280px; margin: 0 auto;
+    position: relative;
+  }
+  .phone-notch {
+    width: 80px; height: 6px; border-radius: 100px;
+    background: var(--border); margin: 0 auto 16px;
+  }
+  .phone-screen {
+    background: var(--bg); border-radius: 20px; padding: 20px 16px;
+    min-height: 380px;
+  }
+  .phone-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .phone-header .weather {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text-2);
+  }
+  .phone-header .location {
+    font-size: 13px; color: var(--text-2);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .phone-title {
+    font-size: 18px; font-weight: 700; margin-bottom: 14px;
+    color: var(--text-1);
+  }
+
+  .mock-card {
+    background: var(--white); border-radius: 14px;
+    box-shadow: var(--shadow-sm); overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .mock-card-img {
+    height: 100px; background: linear-gradient(135deg, #86EFAC, #34D399);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  .mock-card-img.blue { background: linear-gradient(135deg, #93C5FD, #3B82F6); }
+  .mock-card-body { padding: 10px 12px; }
+  .mock-card-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .mock-card-meta {
+    display: flex; gap: 8px; align-items: center;
+    font-size: 11px; color: var(--text-3);
+  }
+  .mock-card-price {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #FEF3C7; color: #D97706;
+    font-size: 11px; font-weight: 600;
+    padding: 2px 8px; border-radius: 100px;
+    margin-top: 6px;
+  }
+
+  /* ─── Features ─── */
+  .features {
+    padding: 80px 24px;
+    max-width: 960px; margin: 0 auto;
+  }
+  .features-title {
+    text-align: center; font-size: 28px; font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .features-sub {
+    text-align: center; color: var(--text-2);
+    font-size: 16px; margin-bottom: 56px;
+    max-width: 480px; margin-left: auto; margin-right: auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    transition: all 0.3s ease;
+  }
+  .feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .feature-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 16px;
+  }
+  .feature-icon.blue { background: var(--blue-light); }
+  .feature-icon.orange { background: var(--orange-light); }
+  .feature-icon.green { background: var(--green-light); }
+
+  .feature-card h3 {
+    font-size: 17px; font-weight: 600; margin-bottom: 8px;
+  }
+  .feature-card p {
+    font-size: 14px; color: var(--text-2); line-height: 1.6;
+  }
+
+  /* ─── How it works ─── */
+  .how {
+    padding: 80px 24px;
+    background: var(--white);
+  }
+  .how-inner {
+    max-width: 720px; margin: 0 auto;
+  }
+  .how-title {
+    text-align: center; font-size: 28px; font-weight: 700;
+    margin-bottom: 48px;
+  }
+
+  .steps {
+    display: flex; flex-direction: column; gap: 0;
+    position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; left: 24px; top: 48px; bottom: 48px;
+    width: 2px; background: var(--blue-light);
+  }
+  .step {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 20px 0;
+  }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: var(--blue); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700;
+    flex-shrink: 0; position: relative; z-index: 1;
+  }
+  .step-content h4 {
+    font-size: 17px; font-weight: 600; margin-bottom: 6px;
+    padding-top: 2px;
+  }
+  .step-content p {
+    font-size: 14px; color: var(--text-2); line-height: 1.6;
+  }
+
+  /* ─── Compare ─── */
+  .compare {
+    padding: 80px 24px;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--warm) 100%);
+  }
+  .compare-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+  .compare-title {
+    font-size: 28px; font-weight: 700; margin-bottom: 12px;
+  }
+  .compare-sub {
+    font-size: 16px; color: var(--text-2); margin-bottom: 36px;
+  }
+
+  .compare-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 24px;
+    text-align: left;
+  }
+  .compare-box h4 {
+    font-size: 15px; font-weight: 600; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .compare-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .compare-row:last-child { border-bottom: none; }
+  .compare-row .platform { color: var(--text-2); }
+  .compare-row .price { font-weight: 600; }
+  .compare-row .cheapest {
+    color: var(--orange); font-weight: 700;
+  }
+  .compare-row .tag {
+    font-size: 11px; background: #FEF3C7; color: #D97706;
+    padding: 2px 8px; border-radius: 100px; font-weight: 600;
+    margin-left: 8px;
+  }
+
+  /* ─── CTA / Waitlist ─── */
+  .cta-section {
+    padding: 80px 24px;
+    background: var(--white);
+    text-align: center;
+  }
+  .cta-inner { max-width: 480px; margin: 0 auto; }
+  .cta-inner h2 {
+    font-size: 28px; font-weight: 700; margin-bottom: 12px;
+  }
+  .cta-inner p {
+    font-size: 16px; color: var(--text-2); margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .waitlist-form {
+    display: flex; gap: 10px;
+    max-width: 420px; margin: 0 auto;
+  }
+  .waitlist-form input {
+    flex: 1; padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px; font-size: 15px;
+    font-family: inherit; outline: none;
+    transition: border-color 0.2s;
+  }
+  .waitlist-form input:focus { border-color: var(--blue); }
+  .waitlist-form input::placeholder { color: var(--text-3); }
+  .waitlist-form button {
+    padding: 14px 28px; border-radius: 12px;
+    background: var(--blue); color: white;
+    font-size: 15px; font-weight: 600;
+    border: none; cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  .waitlist-form button:hover {
+    background: var(--blue-dark);
+    transform: translateY(-1px);
+  }
+
+  .waitlist-note {
+    font-size: 13px; color: var(--text-3);
+    margin-top: 16px;
+  }
+
+  .waitlist-success {
+    display: none;
+    padding: 20px;
+    background: var(--green-light);
+    border-radius: 12px;
+    color: #065F46;
+    font-size: 15px; font-weight: 500;
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    padding: 40px 24px;
+    text-align: center;
+    color: var(--text-3);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--text-2); text-decoration: none; }
+  footer a:hover { color: var(--blue); }
+  .footer-links {
+    display: flex; justify-content: center; gap: 24px;
+    margin-bottom: 16px;
+  }
+
+  /* ─── Animations ─── */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: all 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* ─── Mobile ─── */
+  @media (max-width: 600px) {
+    nav { padding: 0 16px; }
+    .hero { padding: 100px 20px 60px; }
+    .features, .how, .compare, .cta-section { padding: 60px 20px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .waitlist-form { flex-direction: column; }
+    .waitlist-form button { width: 100%; }
+    .phone-mock { max-width: 240px; }
+    .phone-screen { min-height: 320px; padding: 16px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-brand" href="#">
+    <span class="icon">⚡</span>
+    放電地圖
+  </a>
+  <a class="nav-cta" href="#waitlist">搶先體驗</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="dot"></span>
+    即將推出
+  </div>
+  <h1>帶小孩出門<br>不用再煩<span class="highlight">去哪</span></h1>
+  <p class="hero-sub">根據天氣、位置、小孩年齡即時推薦親子景點，還幫你比價找最便宜的門票。</p>
+
+  <div class="hero-visual">
+    <div class="phone-mock">
+      <div class="phone-notch"></div>
+      <div class="phone-screen">
+        <div class="phone-header">
+          <span class="weather">☀️ 28°C 晴</span>
+          <span class="location">📍 桃園</span>
+        </div>
+        <div class="phone-title">今天推薦</div>
+        <div class="mock-card">
+          <div class="mock-card-img">🦁</div>
+          <div class="mock-card-body">
+            <div class="mock-card-name">六福村主題遊樂園</div>
+            <div class="mock-card-meta">
+              <span>🚗 25 分鐘</span>
+              <span>👶 2 歲適合</span>
+              <span>☀️ 戶外</span>
+            </div>
+            <div class="mock-card-price">⭐ KKday NT$899 最便宜</div>
+          </div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-card-img blue">🔬</div>
+          <div class="mock-card-body">
+            <div class="mock-card-name">國立臺灣科學教育館</div>
+            <div class="mock-card-meta">
+              <span>🚗 40 分鐘</span>
+              <span>👶 2 歲適合</span>
+              <span>🏠 室內</span>
+            </div>
+            <div class="mock-card-price">⭐ Klook NT$100 最便宜</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features">
+  <h2 class="features-title fade-in">為什麼爸媽都需要放電地圖</h2>
+  <p class="features-sub fade-in">每週末都在煩去哪？讓我們幫你。</p>
+
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-icon blue">📍</div>
+      <h3>GPS 即時推薦</h3>
+      <p>根據你的位置，推薦 30 分鐘車程內的親子景點。不用再 Google 翻半天。</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon orange">🌤️</div>
+      <h3>天氣自動篩選</h3>
+      <p>下雨自動推室內、晴天推戶外。還會給你「雨備方案」以防天氣突變。</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon green">👶</div>
+      <h3>依年齡推薦</h3>
+      <p>2 歲跟 8 歲能玩的完全不同。設定小孩年齡，只推適合的景點。</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon orange">🏷️</div>
+      <h3>KKday・Klook 比價</h3>
+      <p>同一個景點不同平台票價不同。幫你比出最便宜的，一鍵購票。</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon blue">🤖</div>
+      <h3>AI 一日行程規劃</h3>
+      <p>輸入條件，AI 幫你排好上午景點→午餐→下午景點。不喜歡？按「換一個」。</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon green">♿</div>
+      <h3>推車友善標註</h3>
+      <p>哺乳室、推車友善度、停車方便度——Google Maps 不會告訴你的細節，我們有。</p>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how">
+  <div class="how-inner">
+    <h2 class="how-title fade-in">三步驟，週末不再煩</h2>
+    <div class="steps">
+      <div class="step fade-in">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>設定小孩年齡</h4>
+          <p>告訴我們小孩幾歲，支援多個小孩。只需要設一次。</p>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>打開 App 看推薦</h4>
+          <p>根據你的位置和今天的天氣，即時推薦最適合的親子景點。</p>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>比價購票，出發！</h4>
+          <p>KKday、Klook 即時比價，點一下買最便宜的票，導航出發。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Compare demo -->
+<section class="compare">
+  <div class="compare-inner">
+    <h2 class="compare-title fade-in">幫你找最便宜的票</h2>
+    <p class="compare-sub fade-in">同一個景點，不同平台價格不同。我們幫你比。</p>
+
+    <div class="compare-box fade-in">
+      <h4>🎫 六福村主題遊樂園 · 門票比價</h4>
+      <div class="compare-row">
+        <span class="platform">KKday</span>
+        <span class="price cheapest">NT$899 <span class="tag">最便宜</span></span>
+      </div>
+      <div class="compare-row">
+        <span class="platform">Klook</span>
+        <span class="price">NT$950</span>
+      </div>
+      <div class="compare-row">
+        <span class="platform">官網</span>
+        <span class="price">NT$999</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / Waitlist -->
+<section class="cta-section" id="waitlist">
+  <div class="cta-inner">
+    <h2 class="fade-in">搶先體驗放電地圖</h2>
+    <p class="fade-in">留下 Email，App 上架第一時間通知你。完全免費。</p>
+
+    <div class="waitlist-form fade-in" id="waitlistForm">
+      <input type="email" id="emailInput" placeholder="your@email.com" required>
+      <button type="button" onclick="submitWaitlist()">加入等候名單</button>
+    </div>
+    <div class="waitlist-success" id="waitlistSuccess">
+      ✅ 成功！App 上架時會第一時間通知你。
+    </div>
+    <p class="waitlist-note fade-in">不會寄垃圾信，只會在 App 上架時通知你一次。</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-links">
+    <a href="mailto:hello@example.com">聯絡我們</a>
+    <a href="#">隱私權政策</a>
+  </div>
+  <p>© 2026 放電地圖. All rights reserved.</p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Waitlist form
+function submitWaitlist() {
+  const email = document.getElementById('emailInput').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('emailInput').style.borderColor = '#EF4444';
+    return;
+  }
+  // In production: send to Supabase or Google Forms
+  document.getElementById('waitlistForm').style.display = 'none';
+  document.getElementById('waitlistSuccess').style.display = 'block';
+}
+
+// Enter key submit
+document.getElementById('emailInput').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') submitWaitlist();
+});
+</script>
+
+</body>
+</html>
